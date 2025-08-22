@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BC Community Resources Map</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Mapbox GL JS CSS -->
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.1.0/mapbox-gl.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        #map {
+            width: 100%;
+            height: 100vh; /* Full viewport height */
+            border-radius: 0.75rem; /* rounded-xl */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+            margin-bottom: 1.5rem; /* mb-6 */
+        }
+        .mapboxgl-popup-anchor-bottom .mapboxgl-popup-tip {
+            border-top-color: theme('colors.white');
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center p-6">
+    <div class="container mx-auto px-4 py-8 max-w-7xl">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 text-center mb-8">
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">
+                BC Community Resources Map
+            </span>
+        </h1>
+        <p class="text-lg text-gray-700 text-center mb-10 max-w-3xl mx-auto">
+            Explore low-income food banks, shelters, free meal locations, and drop-in clinics across British Columbia.
+            Click on a pin for more details!
+        </p>
+
+        <div class="flex flex-col md:flex-row items-center justify-center gap-4 mb-8">
+            <label for="type-filter" class="text-gray-700 font-medium">Filter by Type:</label>
+            <select id="type-filter" class="p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-white text-gray-800">
+                <option value="All">All Resources</option>
+                <option value="Food Bank">Food Banks</option>
+                <option value="Shelter">Shelters</option>
+                <option value="Free Meal">Free Meals</option>
+                <option value="Drop-in Clinic">Drop-in Clinics</option>
+            </select>
+            <button id="reset-map" class="px-5 py-3 bg-gradient-to-r from-red-500 to-rose-600 text-white font-semibold rounded-lg shadow-md hover:from-red-600 hover:to-rose-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-75 transition duration-300 ease-in-out">
+                Reset Map
+            </button>
+        </div>
+
+        <div id="map" class="w-full h-[600px] bg-gray-200 rounded-xl shadow-lg mb-6"></div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">About This Map</h2>
+            <p class="text-gray-600 mb-3">
+                This interactive map is designed to help individuals easily locate essential low-income support services throughout British Columbia.
+                Our goal is to provide a centralized visual resource for accessing food banks, safe shelters, free meal programs, and vital drop-in health clinics.
+            </p>
+            <p class="text-gray-600">
+                While this version uses illustrative data, the framework is built to integrate with comprehensive, up-to-date information,
+                offering a critical tool for community support.
+            </p>
+        </div>
+    </div>
+
+    <!-- Mapbox GL JS -->
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.1.0/mapbox-gl.js"></script>
+    <!-- Mapbox Access Token passed from Flask -->
+    <script>
+        const MAPBOX_ACCESS_TOKEN = "{{ mapbox_access_token }}";
+    </script>
+    <!-- Your custom JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
